@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mochi: one soft AI agent that becomes whoever you need</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mochi is one AI agent made of soft jelly. Ask for a writer, a designer or a bookkeeper and it squishes into one. For a big job, it splits into a crew.">
+<meta name="theme-color" content="#fff4f5">
+<meta name="author" content="Rohit Kumar">
+<meta property="og:title" content="Mochi: who should your agent be today?">
+<meta property="og:description" content="One soft AI agent that squishes into whoever you need. A concept site by Rohit Kumar.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ef1f52'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas class="set" id="stage" aria-hidden="true"></canvas>
+<div id="plates" aria-hidden="true"></div>
+
+<header class="nav gel light">
+  <a class="logo" href="#top">mochi</a>
+  <nav>
+    <a href="#who">Shapes</a>
+    <a href="#day">A day</a>
+    <a href="#team">Crew</a>
+    <a href="#boss">Safety</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="cta gel" href="#get">Get Mochi</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top" data-flavour="strawberry">
+    <div class="say">
+      <h1 class="jelly-text">Who should your agent be today?</h1>
+      <p class="sub">Mochi is one soft AI agent that squishes into whoever you need. For a big job, it splits into a whole crew.</p>
+    </div>
+    <div class="room"><i class="spot" data-body="hero"></i></div>
+    <form class="press" id="askForm" autocomplete="off">
+      <p class="hint" id="heroHint">Poke it. Pull it. Or tell it what to become.</p>
+      <div class="ask gel">
+        <div class="line">
+          <label for="ask">Be my</label>
+          <input id="ask" name="ask" placeholder="bookkeeper" maxlength="28" enterkeyhint="go">
+        </div>
+        <button class="fat" type="submit">Squish!</button>
+      </div>
+    </form>
+    <p class="credit"><span>A concept by <a href="https://www.linkedin.com/in/rohitjangra786" target="_blank" rel="noopener">Rohit Kumar</a>.</span><span>Drawn live in WebGL.</span></p>
+    <div class="knobs">
+      <button type="button" id="shuffle" aria-label="Random shape">
+        <svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M17 7h4M3 17h4l3-3M14 10l3-3"/><path d="M19 4l2 3-2 3M19 14l2 3-2 3"/></svg>
+      </button>
+      <button type="button" id="reset" aria-label="Back to a ball">
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section class="who" id="who" data-flavour="reel">
+    <h2 class="jelly-text">Sixteen jobs. One jelly.</h2>
+    <div class="reel">
+      <ul id="reel" aria-label="Shapes Mochi can take"></ul>
+    </div>
+    <div class="told">
+      <button class="arrow gel" type="button" id="prev" aria-label="Previous shape"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="does" id="does" aria-live="polite"></p>
+      <button class="arrow gel" type="button" id="next" aria-label="Next shape"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="more">Drag the row, or <a href="#top">type any job up top</a> and watch it change.</p>
+  </section>
+
+  <!-- DAY -->
+  <section class="day" id="day" data-flavour="orange">
+    <div class="say">
+      <h2 class="jelly-text">It bends around your day.</h2>
+      <p class="sub">Picture a tiny flower shop. Here is one Monday with Mochi on the counter.</p>
+    </div>
+    <div id="rows"></div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team" data-flavour="lime">
+    <div class="hold">
+      <div class="tale">
+        <h2 class="jelly-text">Big job? It becomes a crew.</h2>
+        <ol id="steps">
+          <li><h3>You say it once.</h3><div><p>One sentence, the way you would tell a friend over coffee.</p></div></li>
+          <li><h3>It pulls itself apart.</h3><div><p>A designer, a writer, a developer and a bookkeeper wobble off the main blob.</p></div></li>
+          <li><h3>Everyone works at once.</h3><div><p>Each piece takes its part of the job, and they pass notes to each other as they go.</p></div></li>
+          <li><h3>They squish back together.</h3><div><p>You get one finished result from one agent. Nobody to chase, nobody to brief twice.</p></div></li>
+        </ol>
+      </div>
+      <div class="room">
+        <i class="spot" data-body="team"></i>
+        <i class="mate" data-mate="0"></i><i class="mate" data-mate="1"></i><i class="mate" data-mate="2"></i><i class="mate" data-mate="3"></i>
+        <p class="bubble gel" id="bubbleYou">Open our second shop by spring.</p>
+        <p class="bubble gel light his" id="bubbleHim">Done. Lease notes, logo and launch post are ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOSS -->
+  <section class="boss" id="boss" data-flavour="blueberry">
+    <div class="vows">
+      <h2 class="jelly-text">Soft, but careful.</h2>
+      <ul>
+        <li><h3>You say yes first.</h3><p>Anything that pays, sends or deletes waits for your nod. Try it on the right.</p></li>
+        <li><h3>It shows its sources.</h3><p>Every answer points to where it came from, so checking takes a second.</p></li>
+        <li><h3>It admits a wobble.</h3><p>When it is unsure, it tells you instead of guessing with confidence.</p></li>
+        <li><h3>It forgets on request.</h3><p>Ask it to drop something, and it is gone for good.</p></li>
+      </ul>
+    </div>
+    <div class="room">
+      <div class="wish gel light" id="wish">
+        <p id="wishText"></p>
+        <div><button class="fat" type="button" id="wishYes">Yes</button><button class="fat quiet" type="button" id="wishNo">Not yet</button></div>
+      </div>
+      <i class="spot" data-body="boss"></i>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="questions" id="questions" data-flavour="grape">
+    <h2 class="jelly-text">Fair questions.</h2>
+    <div class="room"><i class="spot" data-body="questions"></i></div>
+    <div class="answers" id="answers"></div>
+  </section>
+
+  <!-- GET -->
+  <section class="get" id="get" data-flavour="strawberry">
+    <div class="say">
+      <h2 class="jelly-text">What would you squish it into?</h2>
+      <p class="sub">Mochi is a concept for now. Type the job you would hand it first.</p>
+    </div>
+    <div class="room"><i class="spot" data-body="get"></i></div>
+    <form class="press" id="wantForm" autocomplete="off">
+      <p class="hint" id="wantHint">One word is enough.</p>
+      <div class="ask gel">
+        <div class="line">
+          <label for="want">I want a</label>
+          <input id="want" name="want" placeholder="tutor" maxlength="28">
+        </div>
+        <button class="fat" type="submit">Send</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <nav>
+    <a href="#who">Shapes</a><a href="#day">A day</a><a href="#team">Crew</a><a href="#boss">Safety</a><a href="#questions">Questions</a>
+  </nav>
+  <nav class="me" aria-label="Rohit Kumar">
+    <a class="gel light" href="https://github.com/Rohitjangra786" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+    <a class="gel light" href="https://www.linkedin.com/in/rohitjangra786" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+  </nav>
+  <p>Designed and built by <b>Rohit Kumar</b> · © 2026 · Mochi is a concept, not a real product. The flower shop and its numbers are made up.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/gel.js"></script>
+<script src="js/jelly.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
