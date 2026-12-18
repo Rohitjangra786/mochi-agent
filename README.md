@@ -1,5 +1,7 @@
 # Mochi: jelly AI agent concept site
 
+**Live:** https://mochi-agent-theta.vercel.app
+
 A playful one-page site. A soft jelly character, drawn live in WebGL 2, squishes into different shapes (writer, designer, lawyer…), lets you pull pieces off it, and splits into a crew as you scroll.
 
 ## Run it
