@@ -380,7 +380,8 @@ void main(){
     const hooks = [];
 
     function resize() {
-      const dpr = Math.min(devicePixelRatio || 1, 1.5) * quality;
+      // window.JELLY_DPR pins the resolution (used for recording promo videos)
+      const dpr = window.JELLY_DPR || Math.min(devicePixelRatio || 1, 1.5) * quality;
       const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       return dpr;
